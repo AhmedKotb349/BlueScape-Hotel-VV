@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bluescape.hotel.ui.MainController" prefHeight="700.0" prefWidth="1000.0">
+   <top>
+      <VBox styleClass="header">
+         <children>
+            <Label styleClass="title" text="BlueScape Hotel" />
+            <Label styleClass="subtitle" text="Rooms, bookings, food orders and checkout" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <Tab text="Rooms">
+               <content>
+                  <fx:include source="rooms.fxml" />
+               </content>
+            </Tab>
+            <Tab text="Book">
+               <content>
+                  <fx:include source="booking.fxml" />
+               </content>
+            </Tab>
+            <Tab text="Order food">
+               <content>
+                  <fx:include source="order.fxml" />
+               </content>
+            </Tab>
+            <Tab text="Checkout">
+               <content>
+                  <fx:include source="checkout.fxml" />
+               </content>
+            </Tab>
+            <Tab text="About">
+               <content>
+                  <fx:include source="about.fxml" />
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <HBox styleClass="statusbar">
+         <children>
+            <Label fx:id="statusLabel" text="Ready" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

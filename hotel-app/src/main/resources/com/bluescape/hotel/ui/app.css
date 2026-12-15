@@ -1,0 +1,10 @@
+.root { -fx-font-family: "Segoe UI", "Calibri", sans-serif; -fx-font-size: 14px; }
+.header { -fx-background-color: #0b2a4a; -fx-padding: 14 20 14 20; -fx-spacing: 2; }
+.title { -fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold; }
+.subtitle { -fx-text-fill: #9db8d6; }
+.statusbar { -fx-background-color: #eef3f8; -fx-padding: 6 16 6 16; -fx-border-color: #cfd9e5; -fx-border-width: 1 0 0 0; }
+.highlight { -fx-text-fill: #0b5cad; -fx-font-weight: bold; }
+.section { -fx-font-weight: bold; -fx-font-size: 15px; }
+.primary { -fx-background-color: #0b5cad; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 18 8 18; -fx-background-radius: 6; }
+.primary:hover { -fx-background-color: #0a4e93; }
+.bill { -fx-font-family: "Consolas", "Courier New", monospace; }

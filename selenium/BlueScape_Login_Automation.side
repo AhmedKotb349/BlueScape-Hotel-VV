@@ -1,0 +1,625 @@
+{
+  "id": "45698d3e-4f47-4e9d-bb7e-268eb978f406",
+  "version": "2.0",
+  "name": "BlueScape M2 - Login automation",
+  "url": "https://practicetestautomation.com",
+  "tests": [
+    {
+      "id": "a40ac5c6-4635-4ef7-818f-a081dc3e3aa3",
+      "name": "Task1-1 Successful login",
+      "commands": [
+        {
+          "id": "2a1a90a1-0cc3-411b-8669-97b3e5d20816",
+          "comment": "",
+          "command": "open",
+          "target": "/practice-test-login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d5e8af7f-72c6-4bff-8a36-4cee9ecd2f1e",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "287f84e4-eba0-4e77-9989-868b23be9c06",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('username').value='student'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "ae7843e0-17ef-4f8f-9d84-6e3eb3f83160",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('password').value='Password123'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "af3b46e9-485a-4c0e-a4de-f66e23a3366d",
+          "comment": "",
+          "command": "click",
+          "target": "id=submit",
+          "targets": [
+            [
+              "id=submit",
+              "id"
+            ],
+            [
+              "css=#submit",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@id='submit']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "66d99764-b1d8-488a-9cc5-182ddbeda3a9",
+          "comment": "success message (page text contains 'successfully logged in')",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(text(),'successfully logged in')]",
+          "targets": [
+            [
+              "xpath=//*[contains(.,'successfully logged in')]",
+              "xpath:position"
+            ],
+            [
+              "css=.post-content",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f128fb5f-7e36-4495-97a1-49506ab07883",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "linkText=Log out",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "d13d90cd-d210-4aae-b4a0-8b192b21345e",
+          "comment": "Log out button is visible",
+          "command": "assertElementPresent",
+          "target": "linkText=Log out",
+          "targets": [
+            [
+              "linkText=Log out",
+              "linkText"
+            ],
+            [
+              "css=.wp-block-button__link",
+              "css:finder"
+            ],
+            [
+              "xpath=//a[contains(text(),'Log out')]",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "3d73b960-813c-42ed-b0b7-eae6f5fd58f4",
+      "name": "Task1-2 Invalid username",
+      "commands": [
+        {
+          "id": "6d730df6-ecf6-4381-b13b-b0124eb59ec3",
+          "comment": "",
+          "command": "open",
+          "target": "/practice-test-login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "150d47c0-25c2-4f7a-b843-c83ec306f01a",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('username').value='incorrectUser'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "fa6e000d-cf9e-48ee-8a8b-7f2660c00651",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('password').value='Password123'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "2e4e49bf-10c0-4c36-8af0-2d4391de4194",
+          "comment": "",
+          "command": "click",
+          "target": "id=submit",
+          "targets": [
+            [
+              "id=submit",
+              "id"
+            ],
+            [
+              "css=#submit",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@id='submit']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f407c3a6-821e-4b24-9ffc-1542893f1ef0",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=error",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "c7bde355-275d-484f-be01-dc6d5260515f",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=error",
+          "targets": [
+            [
+              "id=error",
+              "id"
+            ],
+            [
+              "css=#error",
+              "css:finder"
+            ],
+            [
+              "xpath=//div[@id='error']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": "Your username is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "fbec3f4d-a3f9-43ac-ab64-254361f49f76",
+      "name": "Task1-3 Invalid password",
+      "commands": [
+        {
+          "id": "0b16b40b-0c9f-4377-808a-50f062ecc785",
+          "comment": "",
+          "command": "open",
+          "target": "/practice-test-login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "42411087-fdbd-4e0e-8c15-fc28a0d40591",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('username').value='student'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "f0cd1308-5cdb-479d-8e22-d84138f012cf",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('password').value='incorrectPassword'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "a899fda2-6bba-4db9-816b-8af15f52d802",
+          "comment": "",
+          "command": "click",
+          "target": "id=submit",
+          "targets": [
+            [
+              "id=submit",
+              "id"
+            ],
+            [
+              "css=#submit",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@id='submit']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "96826de6-ad5d-4e38-b977-dc7ebfa618f7",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=error",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "34a8e222-0893-46d8-9331-b7aa78d80285",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=error",
+          "targets": [
+            [
+              "id=error",
+              "id"
+            ],
+            [
+              "css=#error",
+              "css:finder"
+            ],
+            [
+              "xpath=//div[@id='error']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": "Your password is invalid!"
+        }
+      ]
+    },
+    {
+      "id": "809bbb15-8d7d-4ac3-94c1-9cc47f9f568a",
+      "name": "Task2 Conditional login (if-else)",
+      "commands": [
+        {
+          "id": "60ca7dac-7186-4b61-adc2-49a7ae811da9",
+          "comment": "",
+          "command": "open",
+          "target": "/practice-test-login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b8e8bd0b-c2fd-434f-8e69-6ff20a58a8e3",
+          "comment": "is the login button enabled?",
+          "command": "executeScript",
+          "target": "return !document.getElementById('submit').disabled",
+          "targets": [],
+          "value": "enabled"
+        },
+        {
+          "id": "91722425-3452-4add-8511-964dae89a85a",
+          "comment": "",
+          "command": "if",
+          "target": "${enabled}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a246e219-8daa-4f42-af10-4b3aa0156a7e",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('username').value='student'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "7d3510f3-39e3-4342-bdf1-714e5adb160b",
+          "comment": "types the text by script (the type command fails in this Firefox: initKeyEvent is not a function)",
+          "command": "executeScript",
+          "target": "document.getElementById('password').value='Password123'; return true;",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "9ac72a8c-744d-4e5a-a05d-1421e57a401c",
+          "comment": "",
+          "command": "click",
+          "target": "id=submit",
+          "targets": [
+            [
+              "id=submit",
+              "id"
+            ],
+            [
+              "css=#submit",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@id='submit']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "503d4962-ecc2-4143-b52a-6224e6ffe3e2",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(text(),'successfully logged in')]",
+          "targets": [
+            [
+              "xpath=//*[contains(.,'successfully logged in')]",
+              "xpath:position"
+            ],
+            [
+              "css=.post-content",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "146a8439-a606-4d50-a551-ff2f284dc378",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "linkText=Log out",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "47fab2c1-b65d-45d3-a9c1-813285b25334",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "linkText=Log out",
+          "targets": [
+            [
+              "linkText=Log out",
+              "linkText"
+            ],
+            [
+              "css=.wp-block-button__link",
+              "css:finder"
+            ],
+            [
+              "xpath=//a[contains(text(),'Log out')]",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "23c4df85-b258-4da2-8f5e-457275f6e674",
+          "comment": "",
+          "command": "else",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "01ae6e60-21a4-4650-9dd5-522a9731d649",
+          "comment": "",
+          "command": "echo",
+          "target": "Login button is disabled - ending the test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a9cf3fb5-65e6-4ea0-bf30-3464873d52c5",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "f15bba65-dc15-4078-839f-1b68a69d244d",
+      "name": "Task3 Loop over 3 credential sets",
+      "commands": [
+        {
+          "id": "9b9c22e3-b12a-4610-abd7-fd885d435466",
+          "comment": "",
+          "command": "storeJson",
+          "target": "[{\"u\":\"student\",\"p\":\"Password123\",\"expect\":true},{\"u\":\"student\",\"p\":\"wrongpass\",\"expect\":false},{\"u\":\"wronguser\",\"p\":\"Password123\",\"expect\":false}]",
+          "targets": [],
+          "value": "creds"
+        },
+        {
+          "id": "4fedd2e8-0fc6-4404-aab7-b055f64f384e",
+          "comment": "",
+          "command": "store",
+          "target": "0",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "22f6fb0e-a7e2-46ac-b6eb-834c1e65ce18",
+          "comment": "",
+          "command": "store",
+          "target": "0",
+          "targets": [],
+          "value": "bad"
+        },
+        {
+          "id": "b4ac0deb-feaf-473e-b40f-fc165deb1931",
+          "comment": "",
+          "command": "forEach",
+          "target": "creds",
+          "targets": [],
+          "value": "cred"
+        },
+        {
+          "id": "17b1a2fe-fe3d-4985-83b0-2fac094fdff1",
+          "comment": "",
+          "command": "open",
+          "target": "/practice-test-login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f44b0e09-5157-4030-a7b8-88e031b59e0c",
+          "comment": "",
+          "command": "store",
+          "target": "${cred.u}",
+          "targets": [],
+          "value": "u"
+        },
+        {
+          "id": "22f617b8-b122-450e-82ea-2897ff52993f",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.getElementById('username').value=${u}; return true",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "443edb5f-9c50-415d-a47d-a789c2ccbd37",
+          "comment": "",
+          "command": "store",
+          "target": "${cred.p}",
+          "targets": [],
+          "value": "pw"
+        },
+        {
+          "id": "b07ae0d5-e3ad-41df-bc6f-596f3fc7e4a6",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.getElementById('password').value=${pw}; return true",
+          "targets": [],
+          "value": "typed"
+        },
+        {
+          "id": "87dccc5e-4993-4715-b0af-6039f3f1f25b",
+          "comment": "",
+          "command": "click",
+          "target": "id=submit",
+          "targets": [
+            [
+              "id=submit",
+              "id"
+            ],
+            [
+              "css=#submit",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@id='submit']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "e3b6b017-6631-45e4-8676-2f2d9d43882d",
+          "comment": "wait for the page to react before reading the address",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8622954-4c77-4835-aafa-036d3a580e1e",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return window.location.href.indexOf('logged-in-successfully') !== -1",
+          "targets": [],
+          "value": "loggedIn"
+        },
+        {
+          "id": "f3e8b2fe-cd5b-4170-9bab-ee224d9a7b69",
+          "comment": "outcome must match the expected result of this combination",
+          "command": "assert",
+          "target": "loggedIn",
+          "targets": [],
+          "value": "${cred.expect}"
+        },
+        {
+          "id": "836c1f17-f94f-4766-9059-20123cdabe96",
+          "comment": "",
+          "command": "if",
+          "target": "${loggedIn}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fd7aa7fc-11ff-4eea-b993-c5db1aefcb25",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Number(${ok}) + 1",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "8a519471-839e-423b-9669-0dbffa952630",
+          "comment": "",
+          "command": "else",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c3c00969-5ee0-4b0d-86c6-e6ede623d2c7",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return Number(${bad}) + 1",
+          "targets": [],
+          "value": "bad"
+        },
+        {
+          "id": "1ff28b1d-3fb5-49f2-97ee-346012a30de2",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1e12013d-0aa2-4746-ad3a-2eae765feddb",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "08d7a408-f0f4-44b9-9aa0-ba063192b024",
+          "comment": "",
+          "command": "assert",
+          "target": "ok",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "4a1c81ce-7bc1-41ee-8085-457fa3e89a22",
+          "comment": "",
+          "command": "assert",
+          "target": "bad",
+          "targets": [],
+          "value": "2"
+        },
+        {
+          "id": "7256bae7-34b2-4686-a883-28c2255e7a50",
+          "comment": "",
+          "command": "echo",
+          "target": "Successful logins: ${ok}, Failed logins: ${bad}",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "09e81272-8013-4819-8e0c-35f8c6792980",
+      "name": "Milestone 2 - Login automation",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "a40ac5c6-4635-4ef7-818f-a081dc3e3aa3",
+        "3d73b960-813c-42ed-b0b7-eae6f5fd58f4",
+        "fbec3f4d-a3f9-43ac-ab64-254361f49f76",
+        "809bbb15-8d7d-4ac3-94c1-9cc47f9f568a",
+        "f15bba65-dc15-4078-839f-1b68a69d244d"
+      ]
+    }
+  ],
+  "urls": [
+    "https://practicetestautomation.com/"
+  ],
+  "plugins": []
+}

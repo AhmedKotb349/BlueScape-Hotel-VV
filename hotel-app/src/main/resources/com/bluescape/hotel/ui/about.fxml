@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+   <children>
+      <TextArea editable="false" styleClass="bill" wrapText="true" VBox.vgrow="ALWAYS"
+                text="BlueScape Hotel Management System&#10;Course project CSE4301 - Software Verification and Validation&#10;&#10;This application keeps the rules of the audited program (4 room types, rooms 1 to 60, food menu 1 to 4, checkout bill) and corrects the defects found in the audit:&#10;&#10; - A food item must be 1 to 4 and a quantity 1 to 50 (an invalid item can no longer crash checkout).&#10; - Prices are computed with long arithmetic (no overflow, no negative charge).&#10; - A booking is stored only after all checks pass; an invalid room is never reported as booked.&#10; - A double room needs two guests, a single room one guest; names and contact numbers are validated.&#10; - Stay length (nights) is part of the room charge: charge = rate per night x nights.&#10; - One table drives all four room types instead of four copies of the same code.&#10; - Data is saved after each change using try-with-resources.&#10;&#10;Team: Ahmed Kotb (232000349), David Samir (232000209), Omar Essam (241001994)." />
+   </children>
+</VBox>

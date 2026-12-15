@@ -1,0 +1,30 @@
+438a439,454
+>     /** Testability change C1: the switch of order() (original L451-460) moved here unchanged,
+>      *  so that tests can call it with parameters and see the exceptions it throws. */
+>     static void addFood(int rn,int rtype,int i,int q)
+>     {
+>         switch(rtype){
+>             case 1: hotel_ob.luxury_doublerrom[rn].food.add(new Food(i,q));
+>                 break;
+>             case 2: hotel_ob.deluxe_doublerrom[rn].food.add(new Food(i,q));
+>                 break;
+>             case 3: hotel_ob.luxury_singleerrom[rn].food.add(new Food(i,q));
+>                 break;
+>             case 4: hotel_ob.deluxe_singleerrom[rn].food.add(new Food(i,q));
+>                 break;
+>         }
+>     }
+> 
+451,460c467
+<               switch(rtype){
+<             case 1: hotel_ob.luxury_doublerrom[rn].food.add(new Food(i,q));
+<                 break;
+<             case 2: hotel_ob.deluxe_doublerrom[rn].food.add(new Food(i,q));
+<                 break;
+<             case 3: hotel_ob.luxury_singleerrom[rn].food.add(new Food(i,q));
+<                 break;
+<             case 4: hotel_ob.deluxe_singleerrom[rn].food.add(new Food(i,q));
+<                 break;                                                 
+<         }
+---
+>               addFood(rn,rtype,i,q);

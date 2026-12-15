@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bluescape.hotel.ui.RoomsController">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="12.0">
+         <children>
+            <Label text="Room type" />
+            <ComboBox fx:id="typeBox" prefWidth="220.0" />
+            <Label fx:id="availabilityLabel" styleClass="highlight" text="Rooms available:" />
+         </children>
+      </HBox>
+      <TextArea fx:id="featuresArea" editable="false" prefRowCount="5" />
+      <Label text="All rooms of this type" />
+      <TableView fx:id="roomTable" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="numberCol" prefWidth="100.0" text="Room" />
+            <TableColumn fx:id="statusCol" prefWidth="140.0" text="Status" />
+            <TableColumn fx:id="guestCol" prefWidth="260.0" text="Guest" />
+            <TableColumn fx:id="nightsCol" prefWidth="100.0" text="Nights" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </children>
+</VBox>
